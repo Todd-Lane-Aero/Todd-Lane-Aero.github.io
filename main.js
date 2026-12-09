@@ -84,7 +84,7 @@
     const rated = all.filter((s) => typeof s.lv === "number");
     char.innerHTML = `<div class="portrait" aria-hidden="true">TL</div>
       <div><small>NAME</small><b>Todd Lane</b></div>
-      <div><small>CLASS</small><b>Aerospace engineer in training</b></div>
+      <div><small>CLASS</small><b>Aerospace Engineer and Physicist</b></div>
       <div><small>SKILLS</small><b>${all.length}</b></div>
       <div><small>LV 4+</small><b>${rated.length ? rated.filter((s) => s.lv >= 4).length : "?"}</b></div>
       <div><small>BASE</small><b>UNG, Gainesville</b></div>
