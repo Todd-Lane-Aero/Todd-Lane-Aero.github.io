@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thrust vector controlled rocket · Todd Lane</title>
+<meta name="description" content="A thrust vector controlled rocket steered entirely by its motor, not fins. A 2-axis gimbal tilts the motor up to 5° each way, and the flight computer adjusts it continuously through the whole propulsion phase.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="logo">TL</span>Todd Lane</a>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#resume">Resume</a>
+      <a href="../index.html#skills">Skill tree</a>
+      <a href="../index.html#projects">Projects</a>
+    </nav>
+    <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+<main class="wrap">
+  <a class="crumb" href="../index.html#projects">← All projects</a>
+  <section class="phero">
+    <div>
+      <p class="status">In progress</p>
+      <h1 style="margin-top:6px">Thrust vector controlled rocket</h1>
+      <p class="lede">A thrust vector controlled rocket steered entirely by its motor, not fins. A 2-axis gimbal tilts the motor up to 5° each way, and the flight computer adjusts it continuously through the whole propulsion phase.</p>
+      <table class="specs"><tbody><tr><th scope="row">Role</th><td>Solo project: design, build, code and test</td></tr><tr><th scope="row">Motor</th><td>Estes F15-0, 29 × 114 mm, 3.45 s burn</td></tr><tr><th scope="row">Gimbal</th><td>2 axes, ±5° each, 2 MG90D servos, M3 pivot pins</td></tr><tr><th scope="row">Flight computer</th><td>Feather RP2040 Adalogger, LSM6DSO32 IMU, BMP580 barometer</td></tr><tr><th scope="row">Code</th><td>Arduino C++ with a PID controller</td></tr><tr><th scope="row">Target mass</th><td>Under 480 g at liftoff</td></tr><tr><th scope="row">Timeline</th><td>Bench test and static fire before Jan 11, 2027</td></tr></tbody></table>
+    </div>
+    <div class="sheet"><figure><img src="../assets/tvc-rocket.jpg" width="1164" height="477" alt="Isometric cutaway of the finished TVC rocket" loading="lazy"><figcaption>Concept drawing: the finished rocket with the near half of the airframe cut away</figcaption></figure></div>
+  </section>
+  <article class="prose">
+    <h2>The problem</h2><p>Most model rockets stay straight because of their fins. This one has no fins, so the motor does all the steering. The flight computer senses every small lean and tilts the motor to correct it, many times a second, for the whole 3.45 s burn.</p>
+    <h2>The design</h2><ul><li><b>Gimbal:</b> two printed rings, one inside the other. The inner ring holds the motor and the outer ring swings on the fixed mount, so together they can point the motor any direction.</li><li><b>Flight computer:</b> reads the gyro and accelerometer more than 100 times a second, estimates tilt, and drives the two servos through a PID controller.</li><li><b>Recovery:</b> the F15-0 has no ejection charge, so the flight computer fires a black powder charge at apogee through a MOSFET pyro channel.</li></ul>
+    <h2>Test plan</h2><ol><li><b>Bench deflection:</b> command angles with a weighted dummy motor and measure the real angle and response time.</li><li><b>Hand-tilt reaction:</b> tilt the stand by hand and check that the gimbal pushes back the right way.</li><li><b>Static fire:</b> fire an F15-0 nozzle-up on a clamped stand while the servos run a preset wiggle.</li></ol>
+    <h2>Status</h2><p>Designing the gimbal and setting up the flight computer over winter break 2026. Results, plots and photos will go here after each test.</p>
+    <h2>Skills used</h2>
+    <div class="tools" style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag">SolidWorks</span><span class="tag">3D printing</span><span class="tag">Arduino</span><span class="tag">Arduino C++</span><span class="tag">Sensors</span><span class="tag">Soldering</span><span class="tag">MATLAB</span></div>
+  </article>
+  <h2 style="margin-top:44px;font-size:30px">Gallery</h2>
+  <div class="gallery"><figure><img src="../assets/tvc-gimbal.jpg" width="718" height="883" alt="Isometric drawing of the 2-axis gimbal" loading="lazy"><figcaption>Concept drawing: the gimbal and servos</figcaption></figure><figure><img src="../assets/tvc-computer.jpg" width="1198" height="692" alt="Isometric drawing of the flight computer sled" loading="lazy"><figcaption>Concept drawing: the flight computer sled</figcaption></figure><figure><img src="../assets/tvc-static.jpg" width="690" height="911" alt="Isometric drawing of the static fire stand" loading="lazy"><figcaption>Concept drawing: the static fire stand</figcaption></figure><figure><div class="todo">Build photo needed</div><figcaption>Photo to add</figcaption></figure></div>
+  <nav class="pager" aria-label="More projects">
+    <a class="btn" href="co2-car.html">← CO2 dragster</a>
+    <a class="btn" href="l1.html">Level 1 high-power rocket →</a>
+  </nav>
+</main>
+<footer class="foot"><div class="wrap"><h3>Thanks for reading.</h3><p><a class="link" href="../index.html#projects">Back to all projects</a></p><small>© 2026 Todd Lane</small></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/motion@11.18.2/dist/motion.js" defer></script>
+<script src="../main.js" defer></script>
+</body>
+</html>
