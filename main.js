@@ -56,6 +56,7 @@
     { icon: "i-printer", name: "3D printing", text: "Printing strong engineering filaments on my Bambu P2S.", tags: ["TVC rocket", "L1 rocket"] },
     { icon: "i-mountain", name: "Outdoors and hiking", text: "I love the outdoors and nature, and hiking is my favorite way to get out in it. Here I'm on the Grandfather Trail in the snow.", tags: ["Hiking", "Nature"], img: "assets/hiking.jpg" },
     { icon: "i-trophy", name: "Sports", text: "I played football, track and field, wrestling and golf in high school and was captain of all four.", tags: ["Leadership", "Most Decorated award"] },
+    { icon: "i-dumbbell", name: "Weightlifting and fitness", text: "I'm into weightlifting and every kind of fitness competition, from strongman to Ironman. I also post fitness content on social media.", tags: ["Strongman", "Ironman", "Social media"] },
   ];
 
   const TOOLS = [["SW", "SolidWorks", "var(--mech)"], ["On", "Onshape", "var(--mech)"], ["Rv", "Revit", "var(--mech)"], ["ML", "MATLAB", "var(--soft-c)"], ["Py", "Python", "var(--soft-c)"], ["Ar", "Arduino", "var(--elec)"], ["3D", "Bambu P2S", "var(--mech)"], ["CNC", "CNC machining", "var(--mech)"], ["Xl", "Excel", "var(--soft-c)"], ["PP", "PowerPoint", "var(--other)"]];
