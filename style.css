@@ -180,6 +180,7 @@ img.avatar { object-fit: cover; padding: 0; }
 .game-bar small { letter-spacing: 0.02em; font-weight: 500; opacity: 0.9; }
 .game-body { padding: 16px; }
 .char { display: grid; grid-template-columns: 92px repeat(4, minmax(0, 1fr)); gap: 12px 18px; align-items: center; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: var(--card); }
+.char img.portrait { object-fit: cover; object-position: center 30%; padding: 0; }
 .char .portrait { grid-row: span 2; width: 92px; height: 108px; border-radius: 10px; background: linear-gradient(#dbeafe, #f8fafc 65%, #dcfce7); border: 1px solid var(--border); display: grid; place-items: center; font: 600 28px "Geist Mono", monospace; color: var(--primary); }
 .char small { display: block; font: 500 11px "Geist Mono", monospace; color: var(--muted-foreground); letter-spacing: 0.08em; }
 .char b { font-weight: 600; font-size: 15.5px; }
