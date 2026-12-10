@@ -64,6 +64,7 @@ svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-widt
 .top { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--background) 82%, transparent); backdrop-filter: saturate(1.6) blur(12px); border-bottom: 1px solid var(--border); }
 .top .wrap { display: flex; align-items: center; gap: 16px; height: 64px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; text-decoration: none; letter-spacing: -0.01em; }
+.brand .mark { height: 34px; width: auto; }
 .brand .logo { width: 30px; height: 30px; border-radius: 8px; background: var(--foreground); color: var(--background); display: grid; place-items: center; font: 600 12px "Geist Mono", monospace; }
 .nav { display: flex; gap: 2px; margin-left: auto; position: relative; }
 .nav a { position: relative; z-index: 1; text-decoration: none; padding: 0 14px; border-radius: 99px; color: var(--muted-foreground); font-size: 14.5px; font-weight: 500; min-height: 40px; display: inline-flex; align-items: center; transition: color 0.2s; }
@@ -266,6 +267,7 @@ img.avatar { object-fit: cover; padding: 0; }
 
 /* footer */
 .foot { border-top: 1px solid var(--border); padding: 44px 0 52px; text-align: center; }
+.foot .patch { display: block; width: 104px; height: 104px; margin: 0 auto 16px; }
 .foot h3 { font-size: 22px; }
 .foot p { color: var(--muted-foreground); margin: 8px 0 18px; }
 .foot small { display: block; margin-top: 20px; color: var(--muted-foreground); font-size: 13px; }
