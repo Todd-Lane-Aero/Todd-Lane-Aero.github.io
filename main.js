@@ -83,7 +83,7 @@
 
   if (char && tabs && pane) {
     const rated = all.filter((s) => typeof s.lv === "number");
-    char.innerHTML = `<img class="portrait" src="assets/headshot.jpg" alt="">
+    char.innerHTML = `<img class="portrait" src="assets/liftoff-crest.svg" alt="">
       <div><small>NAME</small><b>Todd Lane</b></div>
       <div><small>CLASS</small><b>Aerospace Engineer and Physicist</b></div>
       <div><small>SKILLS</small><b>${all.length}</b></div>
