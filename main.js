@@ -225,7 +225,7 @@
 
   // ---------- tool marquee ----------
   const tracks = document.querySelectorAll(".marquee .track");
-  const toolHtml = TOOLS.map(([ab, name, c]) => `<span class="tool"><i style="background:${c}">${esc(ab)}</i>${esc(name)}</span>`).join("");
+  const toolHtml = TOOLS.map(([ab, name, c]) => `<span class="tool"><i style="background:color-mix(in srgb, ${c} 72%, #000)">${esc(ab)}</i>${esc(name)}</span>`).join("");
   tracks.forEach((t) => (t.innerHTML = toolHtml));
 
   // ---------- interests ----------
@@ -237,8 +237,13 @@
       const x = INTERESTS[i];
       idetail.innerHTML = `<div class="label">INTEREST</div><h3>${esc(x.name)}</h3><p>${esc(x.text)}</p><div class="tags">${x.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>${x.img ? `<img class="int-img" src="${esc(x.img)}" alt="${esc(x.name)}" loading="lazy">` : ""}`;
       ilist.querySelectorAll(".int").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.i === String(i))));
+      // phones: show the details right under the tapped card; wide screens: keep them in the side column
+      if (stacked.matches) ilist.querySelector(`.int[data-i="${i}"]`).after(idetail);
+      else if (idetail.parentElement !== home) home.append(idetail);
       if (M && !reduce) { try { M.animate([...idetail.children], { opacity: [0, 1], y: [6, 0] }, { duration: 0.3, delay: M.stagger(0.04) }); } catch (err) {} }
     };
+    const home = idetail.parentElement, stacked = matchMedia("(max-width: 980px)");
+    stacked.addEventListener("change", () => pick(Number(ilist.querySelector('.int[aria-pressed="true"]').dataset.i)));
     pick(0);
     ilist.addEventListener("click", (e) => { const b = e.target.closest(".int"); if (b) pick(Number(b.dataset.i)); });
   }
@@ -260,16 +265,34 @@
     card.style.setProperty("--my", `${e.clientY - r.top}px`);
   });
 
+  // ---------- orbit: tap a tool bubble to see its full name ----------
+  const orbit = document.querySelector(".orbit");
+  if (orbit) {
+    let t;
+    orbit.addEventListener("click", (e) => {
+      const sat = e.target.closest(".sat");
+      orbit.querySelectorAll(".sat").forEach((x) => x.classList.toggle("show", x === sat && !x.classList.contains("show")));
+      orbit.classList.toggle("held", !!orbit.querySelector(".sat.show"));
+      clearTimeout(t);
+      t = setTimeout(() => { orbit.querySelectorAll(".sat.show").forEach((x) => x.classList.remove("show")); orbit.classList.remove("held"); }, 2500);
+    });
+  }
+
+  // ---------- pause looping motion while it is off screen ----------
+  if ("IntersectionObserver" in window) {
+    const idle = new IntersectionObserver((entries) => entries.forEach((en) => en.target.classList.toggle("paused", !en.isIntersecting)));
+    document.querySelectorAll(".orbit, .marquee").forEach((el) => idle.observe(el));
+  }
+
   // ---------- Magic UI dock magnify ----------
   document.querySelectorAll(".dock").forEach((dock) => {
     const items = [...dock.querySelectorAll(".d")];
     dock.addEventListener("pointermove", (e) => items.forEach((it) => {
       const r = it.getBoundingClientRect();
       const d = Math.abs(e.clientX - (r.left + r.width / 2));
-      const s = 42 + Math.max(0, 1 - d / 120) * 16;
-      it.style.width = it.style.height = `${s}px`;
+      it.style.transform = `scale(${(1 + Math.max(0, 1 - d / 120) * 0.38).toFixed(3)})`;
     }));
-    dock.addEventListener("pointerleave", () => items.forEach((it) => (it.style.width = it.style.height = "")));
+    dock.addEventListener("pointerleave", () => items.forEach((it) => (it.style.transform = "")));
   });
 
   // ---------- Magic UI number ticker ----------

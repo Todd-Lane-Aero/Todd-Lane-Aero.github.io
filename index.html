@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Todd Lane · Aerospace Engineering</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Todd Lane · I build rockets">
+<meta property="og:description" content="Todd Lane: physics and dual-degree engineering student at the University of North Georgia, building rockets and aiming for aerospace.">
+<meta property="og:url" content="https://todd-lane-aero.github.io/">
+<meta property="og:image" content="https://todd-lane-aero.github.io/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Todd Lane's headshot next to the words I build rockets">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -12,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -49,9 +58,9 @@
     <nav class="nav" id="nav" aria-label="Sections">
       <span class="pill-bg" id="pill" aria-hidden="true"></span>
       <a href="#about">About</a>
+      <a href="#projects">Projects</a>
       <a href="#resume">Resume</a>
       <a href="#skills">Skill tree</a>
-      <a href="#projects">Projects</a>
       <a href="#interests">Interests</a>
     </nav>
     <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
@@ -65,14 +74,14 @@
       <div class="orbit reveal" aria-label="Headshot surrounded by the tools Todd uses">
         <svg class="paths" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="128"/><circle cx="200" cy="200" r="176"/></svg>
         <img class="avatar" src="assets/headshot.jpg" width="560" height="560" alt="Todd Lane">
-        <span class="sat" style="--duration:26;--radius:128;--angle:0" title="SolidWorks">SW</span>
-        <span class="sat" style="--duration:26;--radius:128;--angle:90" title="MATLAB">ML</span>
-        <span class="sat" style="--duration:26;--radius:128;--angle:180" title="Python">Py</span>
-        <span class="sat" style="--duration:26;--radius:128;--angle:270" title="3D printing">3D</span>
-        <span class="sat rev" style="--duration:40;--radius:176;--angle:45;--s:38px" title="Onshape">On</span>
-        <span class="sat rev" style="--duration:40;--radius:176;--angle:135;--s:38px" title="Arduino">Ar</span>
-        <span class="sat rev" style="--duration:40;--radius:176;--angle:225;--s:38px" title="Revit">Rv</span>
-        <span class="sat rev" style="--duration:40;--radius:176;--angle:315;--s:38px" title="CNC">CNC</span>
+        <span class="sat" style="--duration:26;--radius:128;--angle:0" role="img" aria-label="SolidWorks" data-name="SolidWorks">SW</span>
+        <span class="sat" style="--duration:26;--radius:128;--angle:90" role="img" aria-label="MATLAB" data-name="MATLAB">ML</span>
+        <span class="sat" style="--duration:26;--radius:128;--angle:180" role="img" aria-label="Python" data-name="Python">Py</span>
+        <span class="sat" style="--duration:26;--radius:128;--angle:270" role="img" aria-label="3D printing" data-name="3D printing">3D</span>
+        <span class="sat rev" style="--duration:40;--radius:176;--angle:45;--s:38px" role="img" aria-label="Onshape" data-name="Onshape">On</span>
+        <span class="sat rev" style="--duration:40;--radius:176;--angle:135;--s:38px" role="img" aria-label="Arduino" data-name="Arduino">Ar</span>
+        <span class="sat rev" style="--duration:40;--radius:176;--angle:225;--s:38px" role="img" aria-label="Revit" data-name="Revit">Rv</span>
+        <span class="sat rev" style="--duration:40;--radius:176;--angle:315;--s:38px" role="img" aria-label="CNC" data-name="CNC">CNC</span>
       </div>
       <div class="intro">
         <span class="eyebrow reveal"><svg class="i"><use href="#i-rocket"/></svg>Open to summer 2027 internships, May 10 to Aug 7</span>
@@ -97,41 +106,68 @@
     </div>
 
     <div class="wrap">
-      <nav class="quick" aria-label="Jump to">
-        <a class="magic qcard reveal" href="#resume"><span class="dot"><svg class="i"><use href="#i-brief"/></svg></span>Experience<svg class="i go"><use href="#i-arrow"/></svg></a>
-        <a class="magic qcard reveal" href="#projects"><span class="dot"><svg class="i"><use href="#i-rocket"/></svg></span>Projects<svg class="i go"><use href="#i-arrow"/></svg></a>
-        <a class="magic qcard reveal" href="#skills"><span class="dot"><svg class="i"><use href="#i-tree"/></svg></span>Skill tree<svg class="i go"><use href="#i-arrow"/></svg></a>
-        <a class="magic qcard reveal" href="#interests"><span class="dot"><svg class="i"><use href="#i-heart"/></svg></span>Interests<svg class="i go"><use href="#i-arrow"/></svg></a>
-      </nav>
-
-      <div class="duo">
-        <div class="magic panel reveal">
+      <div class="magic panel what reveal">
           <div class="label">WHAT I DO</div>
           <div class="do"><span class="dot"><svg class="i"><use href="#i-cube"/></svg></span><div><b>Design</b><span>SolidWorks, Onshape and Revit, with engineering drawings from the CAD</span></div></div>
           <div class="do"><span class="dot"><svg class="i"><use href="#i-wrench"/></svg></span><div><b>Build</b><span>3D printing, soldering and wiring, CNC, and leading a crew</span></div></div>
           <div class="do"><span class="dot"><svg class="i"><use href="#i-chart"/></svg></span><div><b>Analyze and code</b><span>MATLAB flight models, Python and Arduino flight computers, Excel</span></div></div>
         </div>
-        <div class="magic panel reveal">
-          <div class="label">SKILL SNAPSHOT</div>
-          <div class="snap">
-            <svg id="snap" viewBox="0 0 170 170" role="img" aria-label="Skills grouped by discipline"></svg>
-            <ul class="legend-list" id="snap-legend"></ul>
-          </div>
-          <div class="stats">
-            <div><b data-count="20">0</b><span>skills</span></div>
-            <div><b data-count="4">0</b><span>disciplines</span></div>
-            <div><b data-count="4">0</b><span>projects</span></div>
-            <div><b data-count="4">0</b><span>jobs</span></div>
-          </div>
-          <a class="link" href="#skills">Open the skill tree <svg class="i"><use href="#i-arrow"/></svg></a>
-        </div>
-      </div>
     </div>
 
     <div class="wrap" style="margin-top:26px">
       <div class="marquee reveal" aria-label="Tools I use">
         <div class="track" id="track"></div>
         <div class="track" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="projects">
+    <div class="wrap">
+      <div class="head reveal"><span class="eyebrow"><svg class="i"><use href="#i-rocket"/></svg>Projects</span><h2>Things I've designed and built</h2><p>Each project has its own page with the design, the parts and what I learned.</p></div>
+      <div class="bento">
+        <a class="magic project big reveal" href="projects/tvc.html" data-skills="cad solidworks fab printing elec soldering sensors arduino code cpp">
+          <div class="pic"><img src="assets/tvc-gimbal.jpg" width="718" height="883" alt="Isometric drawing of the TVC gimbal with its two servos" style="max-height:380px;width:auto"></div>
+          <div class="body">
+            <div class="meta"><span class="status">In progress · Featured</span><span>2026</span></div>
+            <h3 style="font-size:22px">Thrust vector controlled rocket</h3>
+            <p class="muted">A rocket steered entirely by its motor, not fins. A 2-axis gimbal tilts the motor up to 5°, and the flight computer adjusts it continuously through the whole propulsion phase. Bench test and static fire planned before January 11, 2027.</p>
+            <div class="tags"><span class="tag">SolidWorks</span><span class="tag">3D printing</span><span class="tag">Arduino C++</span><span class="tag">Sensors</span><span class="tag">Soldering</span></div>
+          </div>
+        </a>
+        <a class="magic project reveal" href="projects/l1.html" data-skills="cad solidworks drawings fab printing calipers elec soldering sensors arduino code python data matlab excel flight dynamics">
+          <div class="body">
+            <div class="meta"><span class="status">In progress</span><span>2026</span></div>
+            <h3>Level 1 high-power rocket</h3>
+            <p class="muted">A fully fiberglassed LOC Yank IRIS 4" with my own CAD fins and a homemade flight data logger.</p>
+            <div class="tags"><span class="tag">SolidWorks</span><span class="tag">MATLAB</span><span class="tag">Python</span></div>
+          </div>
+        </a>
+        <a class="magic project reveal" href="projects/mars-base.html" data-skills="cad onshape revit fab cnc comms office presenting">
+          <div class="pic"><img src="assets/mars-base.jpg" width="1400" height="1157" alt="TSA Mars base model" loading="lazy"></div>
+          <div class="body">
+            <div class="meta"><span class="status done">Done</span><span>2026</span></div>
+            <h3>TSA Mars base</h3>
+            <p class="muted">Lead design technician on a team that placed 2nd in state for architecture.</p>
+            <div class="tags"><span class="tag">Revit</span><span class="tag">Onshape</span><span class="tag">CNC</span></div>
+          </div>
+        </a>
+        <a class="magic project reveal" href="projects/co2-car.html" data-skills="cad onshape flight aero">
+          <div class="body">
+            <div class="meta"><span class="status done">Done</span><span>2026</span></div>
+            <h3>CO2 dragster</h3>
+            <p class="muted">Designed, built and raced to learn how drag, thrust and lift act on a real body.</p>
+            <div class="tags"><span class="tag">Onshape</span><span class="tag">Aerodynamics</span></div>
+          </div>
+        </a>
+        <div class="magic project reveal">
+          <div class="body">
+            <div class="meta"><span class="status">Up next</span><span>2027</span></div>
+            <h3>Next on the pad</h3>
+            <p class="muted">Level 1 certification in spring 2027, then Level 2 certification with dual deployment.</p>
+            <div class="tags"><span class="tag">Certification</span><span class="tag">Recovery</span><span class="tag">Flight testing</span></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -187,12 +223,11 @@
     <div class="wrap">
       <div class="head reveal"><span class="eyebrow"><svg class="i"><use href="#i-tree"/></svg>Skill tree</span><h2>Every skill, leveled like a game</h2><p>Every skill connects back to one of four disciplines. Bigger dots are stronger skills. Click a skill or a project to see how they connect.</p></div>
       <div class="game reveal">
-        <span class="beam" aria-hidden="true"></span>
         <div class="game-bar"><span>SKILL</span><small>Todd Lane</small></div>
         <div class="game-body" data-view="graph">
           <div class="char" id="char"></div>
           <div class="views" role="group" aria-label="View"><button class="view" data-view="graph" aria-pressed="true">Graph</button><button class="view" data-view="tree" aria-pressed="false">Tree</button></div>
-          <div class="graph" id="graph"><div class="chips" id="pchips"><small>PROJECTS</small></div><div class="graph-scroll"><svg id="sk-graph" viewBox="-480 -480 960 960" role="img" aria-label="Skill graph: every skill connected to its discipline"></svg></div></div>
+          <div class="graph" id="graph"><div class="chips" id="pchips"><small>PROJECTS</small></div><div class="graph-scroll"><svg id="sk-graph" viewBox="-480 -480 960 960" role="img" aria-label="Skill graph: every skill connected to its discipline"></svg></div><p class="swipe-hint">Swipe sideways to see every skill</p></div>
           <div class="tabs" role="tablist" aria-label="Disciplines" id="tabs"></div>
           <div class="pane" id="pane" role="tabpanel"></div>
           <div class="detail" id="detail" aria-live="polite"><span class="muted">Pick a skill to see where it came from.</span></div>
@@ -202,57 +237,7 @@
     </div>
   </section>
 
-  <section class="band" id="projects">
-    <div class="wrap">
-      <div class="head reveal"><span class="eyebrow"><svg class="i"><use href="#i-rocket"/></svg>Projects</span><h2>Things I've designed and built</h2><p>Each project has its own page with the design, the parts and what I learned.</p></div>
-      <div class="bento">
-        <a class="magic project big reveal" href="projects/tvc.html" data-skills="cad solidworks fab printing elec soldering sensors arduino code cpp">
-          <div class="pic"><img src="assets/tvc-gimbal.jpg" width="718" height="883" alt="Isometric drawing of the TVC gimbal with its two servos" style="max-height:380px;width:auto"></div>
-          <div class="body">
-            <div class="meta"><span class="status">In progress · Featured</span><span>2026</span></div>
-            <h3 style="font-size:22px">Thrust vector controlled rocket</h3>
-            <p class="muted">A rocket steered entirely by its motor, not fins. A 2-axis gimbal tilts the motor up to 5°, and the flight computer adjusts it continuously through the whole propulsion phase. Bench test and static fire planned before January 11, 2027.</p>
-            <div class="tags"><span class="tag">SolidWorks</span><span class="tag">3D printing</span><span class="tag">Arduino C++</span><span class="tag">Sensors</span><span class="tag">Soldering</span></div>
-          </div>
-        </a>
-        <a class="magic project reveal" href="projects/l1.html" data-skills="cad solidworks drawings fab printing calipers elec soldering sensors arduino code python data matlab excel flight dynamics">
-          <div class="body">
-            <div class="meta"><span class="status">In progress</span><span>2026</span></div>
-            <h3>Level 1 high-power rocket</h3>
-            <p class="muted">A fully fiberglassed LOC Yank IRIS 4" with my own CAD fins and a homemade flight data logger.</p>
-            <div class="tags"><span class="tag">SolidWorks</span><span class="tag">MATLAB</span><span class="tag">Python</span></div>
-          </div>
-        </a>
-        <a class="magic project reveal" href="projects/mars-base.html" data-skills="cad onshape revit fab cnc comms office presenting">
-          <div class="pic"><img src="assets/mars-base.jpg" width="1400" height="1157" alt="TSA Mars base model" loading="lazy"></div>
-          <div class="body">
-            <div class="meta"><span class="status done">Done</span><span>2026</span></div>
-            <h3>TSA Mars base</h3>
-            <p class="muted">Lead design technician on a team that placed 2nd in state for architecture.</p>
-            <div class="tags"><span class="tag">Revit</span><span class="tag">Onshape</span><span class="tag">CNC</span></div>
-          </div>
-        </a>
-        <a class="magic project reveal" href="projects/co2-car.html" data-skills="cad onshape flight aero">
-          <div class="body">
-            <div class="meta"><span class="status done">Done</span><span>2026</span></div>
-            <h3>CO2 dragster</h3>
-            <p class="muted">Designed, built and raced to learn how drag, thrust and lift act on a real body.</p>
-            <div class="tags"><span class="tag">Onshape</span><span class="tag">Aerodynamics</span></div>
-          </div>
-        </a>
-        <div class="magic project reveal">
-          <div class="body">
-            <div class="meta"><span class="status">Up next</span><span>2027</span></div>
-            <h3>Next on the pad</h3>
-            <p class="muted">Level 1 certification in spring 2027, then Level 2 certification with dual deployment.</p>
-            <div class="tags"><span class="tag">Certification</span><span class="tag">Recovery</span><span class="tag">Flight testing</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="interests" style="padding-top:0">
+  <section class="band" id="interests">
     <div class="wrap">
       <div class="head reveal"><span class="eyebrow"><svg class="i"><use href="#i-heart"/></svg>Interests</span><h2>What I'm into when I'm not building</h2><p>Pick one to see how it connects to my work.</p></div>
       <div class="int-grid">
@@ -274,11 +259,11 @@
       <a class="d" href="https://github.com/Todd-Lane-Aero" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><svg class="i"><use href="#i-code"/></svg></a>
       <a class="d" href="assets/Todd_Lane_Resume.pdf" target="_blank" rel="noopener" title="Resume (PDF)" aria-label="Resume PDF"><svg class="i"><use href="#i-file"/></svg></a>
     </div>
-    <small>© 2026 Todd Lane · Plain HTML, CSS and JavaScript on GitHub Pages · Effects adapted from Magic UI and shadcn/ui (MIT) · Animation by Motion</small>
+    <small>© 2026 Todd Lane</small>
   </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/motion@11.18.2/dist/motion.js" defer></script>
-<script src="main.js?v=5" defer></script>
+<script src="main.js?v=6" defer></script>
 </body>
 </html>
