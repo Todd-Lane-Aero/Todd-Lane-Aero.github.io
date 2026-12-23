@@ -272,6 +272,44 @@ img.avatar { object-fit: cover; padding: 0; }
 .foot p { color: var(--muted-foreground); margin: 8px 0 18px; }
 .foot small { display: block; margin-top: 20px; color: var(--muted-foreground); font-size: 13px; }
 
+/* self-playing 3D models */
+.m3d { margin: 8px 0 40px; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--card); }
+.m3-stage { position: relative; height: clamp(300px, 46vw, 520px); overflow: hidden; background: #eef0f3 center / cover no-repeat; }
+.m3-view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; opacity: 0; transition: opacity 0.35s; }
+[data-live] .m3-view { opacity: 1; }
+.m3-view:active { cursor: grabbing; }
+.m3-view:focus-visible { outline-offset: -4px; }
+.m3-stage.m3-fade .m3-view, .m3-stage.m3-fade .m3-pins, .m3-stage.m3-fade .m3-leads { opacity: 0; }
+.m3-leads, .m3-pins { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; transition: opacity 0.25s; }
+[data-pins="off"] > .m3-leads, [data-pins="off"] > .m3-pins { opacity: 0; }
+.m3-leads path { fill: none; stroke: #18181b; stroke-width: 1; }
+.m3-leads circle { fill: #18181b; stroke: #fff; stroke-width: 1.4; }
+.m3-pins span { position: absolute; left: 0; top: 0; max-width: 170px; padding: 4px 9px; background: #18181b; color: #fff; font-size: 13px; font-weight: 500; line-height: 1.3; border-radius: 6px; }
+[data-night="yes"] .m3-leads path { stroke: #e8ebf2; }
+[data-night="yes"] .m3-leads circle { fill: #e8ebf2; stroke: #12141a; }
+[data-night="yes"] .m3-pins span { background: #e8ebf2; color: #14161b; }
+.m3-name { position: absolute; right: 12px; top: 12px; max-width: 70%; padding: 4px 9px; border-radius: 6px; background: rgba(255, 255, 255, 0.86); color: #3f3f46; font-size: 12.5px; line-height: 1.35; pointer-events: none; }
+.m3-name:empty { display: none; }
+.m3-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; align-items: center; padding: 14px 18px 8px; border-top: 1px solid var(--border); }
+.m3-say { min-height: 76px; }
+.m3-say b { display: block; font-weight: 600; font-size: 17px; }
+.m3-say span { color: var(--muted-foreground); font-size: 15.5px; line-height: 1.5; }
+.m3-play { min-width: 92px; min-height: 44px; padding: 0 18px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); color: var(--foreground); font: 500 15px "Geist", sans-serif; cursor: pointer; }
+@media (hover: hover) { .m3-play:hover { border-color: var(--primary); } }
+.m3-scrub { grid-column: 1 / -1; width: 100%; height: 36px; margin: 0; accent-color: var(--primary); }
+.m3d:not([data-live]) .m3-play, .m3d:not([data-live]) .m3-scrub { visibility: hidden; }
+.m3-note { padding: 0 18px 14px; font-size: 13.5px; color: var(--muted-foreground); }
+.cad { margin: 8px 0 40px; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: #fff; }
+.cad img { width: 100%; max-width: 935px; margin: 0 auto; }
+.cad figcaption { padding: 12px 18px 14px; border-top: 1px solid var(--border); font-size: 13.5px; color: var(--muted-foreground); }
+.pan { overflow-x: auto; }
+.cad .pan img { max-width: none; }
+@media (max-width: 640px) { .cad .pan img { width: 820px; } }
+.wide { margin-top: 40px; }
+.wide h2 { margin-bottom: 12px; font-size: 26px; }
+.wide > p { margin-bottom: 20px; max-width: 70ch; color: color-mix(in srgb, var(--foreground) 85%, var(--muted-foreground)); }
+@media (max-width: 640px) { .m3-stage { height: 340px; } .m3-bar { padding: 12px 14px 6px; } .m3-say { min-height: 132px; } .m3-bar { align-items: start; } .m3-pins span { max-width: 130px; font-size: 12px; } .m3-note { padding: 0 14px 14px; } }
+
 /* project pages */
 .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 10px; font-weight: 500; text-decoration: none; border: 1px solid var(--border); background: var(--card); color: var(--foreground); transition: border-color 0.2s; }
 @media (hover: hover) { .btn:hover { border-color: var(--primary); } }
