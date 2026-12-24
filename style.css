@@ -299,6 +299,19 @@ img.avatar { object-fit: cover; padding: 0; }
 .m3-scrub { grid-column: 1 / -1; width: 100%; height: 36px; margin: 0; accent-color: var(--primary); }
 .m3d:not([data-live]) .m3-play, .m3d:not([data-live]) .m3-scrub { visibility: hidden; }
 .m3-note { padding: 0 18px 14px; font-size: 13.5px; color: var(--muted-foreground); }
+.m3-hud { position: absolute; left: 12px; bottom: 12px; padding: 9px 11px; border-radius: 8px; background: rgba(255, 255, 255, 0.9); color: #18181b; font-size: 13px; line-height: 1.35; font-variant-numeric: tabular-nums; pointer-events: none; transition: opacity 0.3s; }
+.m3-hud[data-on="no"] { opacity: 0; }
+.m3-hud svg { display: block; }
+.m3-hud b { font-weight: 600; }
+.m3-hud .g { stroke: currentColor; opacity: 0.28; fill: none; }
+.m3-hud .c { stroke: #e2531f; fill: none; stroke-width: 2; }
+.m3-hud text { fill: currentColor; font-size: 11px; }
+[data-night="yes"] .m3-hud { background: rgba(20, 22, 27, 0.85); color: #e8ebf2; }
+.m3-tilt { display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; padding: 0 18px 10px; font-size: 14.5px; }
+.m3-tilt label { display: flex; flex: 1 1 240px; align-items: center; gap: 10px; }
+.m3-tilt input { flex: 1; min-width: 90px; height: 44px; accent-color: var(--primary); }
+.m3-tilt output { min-width: 3.2em; font-variant-numeric: tabular-nums; }
+.m3d:not([data-live]) .m3-tilt { visibility: hidden; }
 .cad { margin: 8px 0 40px; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: #fff; }
 .cad img { width: 100%; max-width: 935px; margin: 0 auto; }
 .cad figcaption { padding: 12px 18px 14px; border-top: 1px solid var(--border); font-size: 13.5px; color: var(--muted-foreground); }
@@ -308,7 +321,7 @@ img.avatar { object-fit: cover; padding: 0; }
 .wide { margin-top: 40px; }
 .wide h2 { margin-bottom: 12px; font-size: 26px; }
 .wide > p { margin-bottom: 20px; max-width: 70ch; color: color-mix(in srgb, var(--foreground) 85%, var(--muted-foreground)); }
-@media (max-width: 640px) { .m3-stage { height: 340px; } .m3-bar { padding: 12px 14px 6px; } .m3-say { min-height: 132px; } .m3-bar { align-items: start; } .m3-pins span { max-width: 130px; font-size: 12px; } .m3-note { padding: 0 14px 14px; } }
+@media (max-width: 640px) { .m3-stage { height: 340px; } .m3-bar { padding: 12px 14px 6px; } .m3-say { min-height: 132px; } .m3-bar { align-items: start; } .m3-pins span { max-width: 130px; font-size: 12px; } .m3-note { padding: 0 14px 14px; } .m3-hud { transform: scale(0.8); transform-origin: 0 100%; } .m3-tilt { padding: 0 14px 10px; } }
 
 /* project pages */
 .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 10px; font-weight: 500; text-decoration: none; border: 1px solid var(--border); background: var(--card); color: var(--foreground); transition: border-color 0.2s; }

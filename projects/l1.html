@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=7">
+<link rel="stylesheet" href="../style.css?v=8">
 </head>
 <body>
 <div class="progress" id="progress" aria-hidden="true"></div>
@@ -64,7 +64,7 @@
 </main>
 <footer class="foot"><div class="wrap"><h3>Thanks for reading.</h3><p><a class="link" href="../index.html#projects">Back to all projects</a></p><small>© 2026 Todd Lane</small></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/motion@11.18.2/dist/motion.js" defer></script>
-<script src="../main.js?v=7" defer></script>
+<script src="../main.js?v=8" defer></script>
 <script type="module">
   // each model loads when you get near it, so the page itself stays quick
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); import("../assets/models/" + e.target.dataset.model + ".js").catch(() => {}); } }), { rootMargin: "500px" });
